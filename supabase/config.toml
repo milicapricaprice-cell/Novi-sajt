@@ -1,0 +1,4 @@
+project_id = "milica-geluk"
+
+[functions.api]
+verify_jwt = false

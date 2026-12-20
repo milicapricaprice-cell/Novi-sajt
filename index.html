@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11190f">
+<title>MILICA GELUK | Football Tips</title>
+<style>
+:root{--bg:#11190f;--panel:#1c291b;--gold:#e8c85c;--lime:#d9ed43;--text:#f8f5e8;--muted:#bdc5b5;--line:#3a4934}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#304522 0,#11190f 55%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;justify-content:center;gap:14px}.logo{width:66px;height:66px;object-fit:cover;border-radius:13px;border:1px solid #918a39;display:none}.portrait{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);display:none}
+h1{font-size:clamp(24px,7vw,36px);letter-spacing:1px;margin:0}h1 span{color:var(--gold)}.sub{font-size:11px;letter-spacing:3px;color:var(--muted);margin:6px 0 0}
+main{max-width:680px;margin:auto;padding:18px 15px 40px}.today{font-size:13px;color:var(--muted);margin:0 0 14px}.card{background:linear-gradient(145deg,#233321,#182419);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 9px 25px #0003}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.label{font-size:12px;font-weight:900;letter-spacing:1.4px}.free{color:var(--lime)}.vip{color:var(--gold)}.pill{font-size:10px;background:#34452d;color:#edf4c9;border-radius:30px;padding:5px 9px}.fixture{font-size:20px;font-weight:750;margin:4px 0 12px}.line{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:10px;margin-top:9px;color:var(--muted);font-size:13px}.line strong{color:var(--text);font-size:15px}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:800;cursor:pointer}.goldbtn{background:var(--gold);color:#1a1a10;width:100%}.darkbtn{background:#2d4029;color:#f5f3e7;border:1px solid #5a704c;width:100%;margin-top:9px}.mutebtn{background:#34452d;color:#f5f3e7;border:1px solid #5a704c;width:100%;margin-top:9px}.small{font-size:12px;line-height:1.5;color:var(--muted)}.locked{color:var(--gold)!important}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#10180f;color:white;padding:11px;font:inherit}input[type=file]{padding:7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.archiveItem{border-top:1px solid var(--line);padding:10px 0;font-size:13px}.status{font-weight:800}.win{color:#b9e96a}.loss{color:#ff9b87}.pending{color:#e8c85c}.tip{border-top:1px solid var(--line);padding:12px 0}.tip:first-child{border-top:0}.hidden{display:none!important}.notice{padding:11px;border-radius:10px;background:#34452d;color:#e9efdc;font-size:13px;margin-top:10px}.danger{color:#ffb0a0}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}details summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px}footer{text-align:center;color:#87917f;font-size:11px;padding:0 16px 25px}
+@media(max-width:430px){.grid,.two{grid-template-columns:1fr}}
+
+.muted{color:var(--muted);line-height:1.5}
+.match{border:1px solid var(--line);background:#233321;border-radius:11px;padding:13px;margin:10px 0}
+.match h3{margin:0 0 8px;font-size:17px}
+.result{padding:7px 0;border-top:1px solid var(--line)}
+.badge{display:inline-block;background:#34452d;color:var(--lime);padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.fixture,.tip,.match,.archiveItem,.notice{overflow-wrap:anywhere}
+
+.vip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.vip-grid label{margin-top:8px}
+.vip-grid input,.vip-grid select,.vip-grid textarea{width:100%;box-sizing:border-box}
+.vip-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.vip-actions button{flex:1 1 150px}
+#vip-publish{background:var(--gold);color:#1a1a10}
+.vip-list .match{background:#233321;border-color:var(--line)}
+.vip-note{background:#2a3a1f;border:1px solid #5a704c;padding:12px;border-radius:9px}
+
+
+/* Integrated football analysis, matching the main dark-green/gold theme */
+.analysis-wrap{max-width:100%;margin:0 auto}.analysis-wrap .analysis-card{background:#1c291b;border:1px solid #3a4934;border-radius:18px;padding:16px;margin:13px 0;color:#f8f5e8;box-shadow:0 9px 25px #0003}.analysis-wrap h2,.analysis-wrap h3{color:#e8c85c}.analysis-wrap .muted,.analysis-wrap .small{color:#bdc5b5}.analysis-wrap input{background:#10180f;color:#fff;border:1px solid #3a4934}.analysis-wrap button{background:#e8c85c;color:#1a1a10}.analysis-wrap #status{white-space:pre-line;background:#34452d;color:#edf4c9;padding:12px;border-radius:9px;margin-top:14px}.analysis-wrap .match{border:1px solid #3a4934;background:#233321;border-radius:11px;padding:13px;margin:10px 0}.analysis-wrap .result{padding:7px 0;border-top:1px solid #3a4934}.analysis-wrap .badge{background:#34452d;color:#d9ed43;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}.analysis-wrap .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.analysis-wrap label{display:block;font-weight:700;margin-bottom:6px;color:#bdc5b5}.analysis-wrap input,.analysis-wrap button{font:inherit;padding:12px;border-radius:9px}.analysis-wrap button:disabled{opacity:.55;cursor:wait}.analysis-wrap .date-action{min-width:0}.analysis-wrap .date-action{flex:1 1 240px;max-width:100%}.analysis-wrap .date-action-row{display:flex;gap:7px;align-items:center;flex-wrap:nowrap}.analysis-wrap .date-action-row input{min-width:0;flex:1 1 auto;width:auto}.analysis-wrap .compact-analysis{padding:8px 11px;font-size:13px;line-height:1.2;white-space:nowrap;min-height:40px}@media(max-width:420px){.analysis-wrap .date-action-row{flex-direction:column;align-items:stretch;gap:6px}.analysis-wrap .date-action-row input{width:100%}.analysis-wrap .compact-analysis{padding:10px 9px;font-size:13px;min-height:44px}}
+
+
+/* High-contrast match details: dark green panels, readable light text, gold headings */
+#h2hdetail{background:#172318!important;border:2px solid #d8bd52!important;color:#f7f4e8!important;box-shadow:0 10px 28px #0007}
+#h2hdetail h3,#h2hdetail h4,#h2hdetail strong{color:#f0d46a!important}
+#h2hdetail p,#h2hdetail div,#h2hdetail span{color:#eeeade}
+#h2hdetail .small{color:#c7d0bf!important}
+#h2hdetail .result{border-top:1px solid #42523a!important;padding:10px 2px}
+#h2hdetail [style*="background:#f0f7ff"],#h2hdetail [style*="background:#fff8e8"],#h2hdetail [style*="background:white"]{background:#243522!important;border:1px solid #536544!important;color:#f7f4e8!important}
+#h2hdetail [style*="background:#f0f7ff"] *,#h2hdetail [style*="background:#fff8e8"] *,#h2hdetail [style*="background:white"] *{color:#f7f4e8!important}
+#allfixtures button{background:#263b25!important;color:#fff8df!important;border:1px solid #687b4b!important;min-height:48px;line-height:1.4}
+#allfixtures button:active{background:#3a512f!important}
+#h2hdetail{scroll-margin-top:12px}
+/* Readable statistics: navy lettering and numbers on a very light background */
+#h2hdetail div[style*="background:#f0f7ff"],
+#h2hdetail div[style*="background:#fff8e8"],
+#h2hdetail div[style*="background:white"]{background:#f2f6ff!important;border:1px solid #aebfdf!important;color:#102b55!important}
+#h2hdetail div[style*="background:#f0f7ff"] *,
+#h2hdetail div[style*="background:#fff8e8"] *,
+#h2hdetail div[style*="background:white"] *{color:#102b55!important}
+#h2hdetail div[style*="background:#f0f7ff"] h4,
+#h2hdetail div[style*="background:#fff8e8"] strong{color:#09244b!important;font-weight:800!important}
+#h2hdetail div[style*="background:#f0f7ff"] p,
+#h2hdetail div[style*="background:#fff8e8"] p{color:#102b55!important;font-weight:600}
+
+/* FINAL FIX: readable dark-navy text in all light statistic/calculation panels */
+#h2hdetail div[style*="background:#f0f7ff"],
+#h2hdetail div[style*="background:#fff8e8"],
+#h2hdetail div[style*="background:white"]{
+  color:#102b55!important;
+}
+#h2hdetail div[style*="background:#f0f7ff"] *,
+#h2hdetail div[style*="background:#fff8e8"] *,
+#h2hdetail div[style*="background:white"] *{
+  color:#102b55!important;
+  opacity:1!important;
+}
+#h2hdetail div[style*="background:#f0f7ff"] h4,
+#h2hdetail div[style*="background:#fff8e8"] strong,
+#h2hdetail div[style*="background:white"] p[style*="font-weight:bold"]{
+  color:#09244b!important;
+  font-weight:800!important;
+}
+
+/* UNIVERSAL FIX: statistic panels use inline background colors that browsers may normalize to RGB. */
+#h2hdetail div[style*="background"] {
+  color: #102b55 !important;
+}
+#h2hdetail div[style*="background"] *:not(button) {
+  color: #102b55 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#h2hdetail div[style*="background"] h4,
+#h2hdetail div[style*="background"] strong {
+  color: #09244b !important;
+  font-weight: 800 !important;
+}
+#h2hdetail div[style*="background"] p,
+#h2hdetail div[style*="background"] .small {
+  color: #102b55 !important;
+  font-weight: 600 !important;
+}
+</style></head>
+<body>
+<header><div class="brand"><img id="logoView" class="logo" alt="Logo Milica Geluk"><div><h1>MILICA <span>GELUK</span></h1><p class="sub">FOOTBALL TIPS</p></div><img id="portraitView" class="portrait" alt="Milica Geluk"></div></header>
+<main>
+<p class="today" id="today"></p>
+<section class="analysis-wrap" aria-label="Fudbalska statistika i analiza"><div class="analysis-card">
+<h1>⚽ MILICA GELUK</h1><p class="muted"><b>Fudbalska statistika i VIP tipovi</b></p>
+<p class="muted">Izaberi datum, pa klikni ANALIZA da učitaš utakmice, H2H rezultate, 3+ golova, GG i statistiku poluvremena.</p>
+<div class="controls">
+<div class="date-action"><label for="day">Datum utakmica</label><div class="date-action-row"><input id="day" type="date"><button type="button" id="go" class="goldbtn compact-analysis">ANALIZA</button></div></div>
+</div>
+<div id="status">Izaberi datum i klikni ANALIZA za pokretanje.</div>
+</div>
+<div class="analysis-card">
+<h2>Rezultati – 3+ gola</h2>
+<div id="results" class="muted">Ovde će se prikazati svi pronađeni parovi 3+.</div>
+<h2 style="margin-top:24px">Međusobni susreti – H2H (sa datumima)</h2>
+<div id="h2hresults" class="muted">H2H susreti će se automatski prikazati uz današnje utakmice.</div>
+<section class="card"><div class="head"><span class="label vip">◆ VIP TIP DANA</span><span class="pill">Za pretplatnike</span></div><div class="fixture" id="vipFixture">VIP tipovi za članove</div><div id="vipLocked"><div class="line"><span>Prognoza</span><strong class="locked">🔒 Dostupno VIP članovima</strong></div><p class="small">VIP članstvo: 299 RSD nedeljno. Uplatu proverava administratorka i ručno odobrava pristup.</p><button class="goldbtn" id="showLogin">PRIJAVA / REGISTRACIJA</button></div><div id="vipContent" class="hidden"><p class="small">VIP tipovi – dostupni aktivnim članovima.</p><div id="vipTips"></div></div></section>
+<h2 style="margin-top:24px">Rezultati – GG (oba tima dala gol)</h2>
+<div id="ggresults" class="muted">Ovde će se prikazati svi pronađeni GG parovi.</div>
+<h2 style="margin-top:24px">Rezultati – GG prvo poluvreme</h2>
+<div id="htggresults" class="muted">Ovde će se prikazati H2H utakmice u kojima su oba tima dala gol u prvom poluvremenu.</div>
+
+</div>
+<div id="allfixtures" class="hidden" aria-hidden="true"></div>
+<div id="h2hdetail" style="display:none;margin-top:16px;padding:14px;border:2px solid #1769d2;border-radius:12px" aria-live="polite"></div>
+
+<div class="card" id="vip-admin-removed">
+  <h2>🔒 VIP TIPOVI – MILICA GELUK</h2>
+  <p class="muted">VIP tipove unosiš i objavljuješ isključivo ti, ručno. Program ne bira utakmice, ne računa tipove i ne predlaže opklade u ovom delu.</p>
+  <div class="vip-note"><b>Članarina: 299 RSD nedeljno.</b><br>VIP pristup odobravaš ručno nakon što proveriš uplatu.</div>
+  <h3>Unos novog VIP tipa</h3>
+  <div class="vip-grid">
+    <div><label for="vip-date">Datum utakmice</label><input id="vip-date" type="date"></div>
+    <div><label for="vip-time">Vreme</label><input id="vip-time" type="time"></div>
+    <div><label for="vip-home">Domaćin</label><input id="vip-home" type="text" placeholder="Naziv domaćeg tima"></div>
+    <div><label for="vip-away">Gost</label><input id="vip-away" type="text" placeholder="Naziv gostujućeg tima"></div>
+    <div><label for="vip-pick">Tvoj tip</label><input id="vip-pick" type="text" placeholder="Npr. GG, Over 2,5, 1X"></div>
+    <div><label for="vip-odds">Kvota (opciono)</label><input id="vip-odds" type="text" inputmode="decimal" placeholder="Npr. 1,85"></div>
+  </div>
+  <label for="vip-comment" style="margin-top:12px">Napomena (opciono)</label>
+  <textarea id="vip-comment" rows="2" style="width:100%;box-sizing:border-box;font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px;background:#10180f;color:#fff" placeholder="Tvoja napomena uz tip"></textarea>
+  <div class="vip-actions">
+    <button id="vip-publish" type="button">OBJAVI VIP TIP</button>
+    <button id="vip-clear" type="button" style="background:#687386">OČISTI POLJA</button>
+  </div>
+  <p id="vip-status" class="small" aria-live="polite">Tipovi koje objaviš prikazuju se u listi ispod.</p>
+  <h3>Objavljeni VIP tipovi</h3>
+  <div id="vip-list" class="vip-list muted">Još nema objavljenih VIP tipova.</div>
+</div>
+
+<div class="analysis-card">
+<b>Važno o podacima</b>
+<p class="muted">Raspored se preuzima iz besplatne baze od 75 takmičenja. Za H2H proveru program dodatno pretražuje arhivu pet glavnih evropskih liga (Engleska, Nemačka, Španija, Italija i Francuska) od sezone 2010/11, kao i tekuću bazu za ostala takmičenja. Rezultati se prikazuju odmah ispod para, sa datumom, tačnim rezultatom i ukupnim brojem golova. Arhiva nije potpuna za sve lige i sve godine; nedostajući podatak ne znači da međusobni susret nije postojao. Statistika forme za Over/Under i prvo poluvreme računa se iz dostupnih rezultata: poslednjih do 5 domaćih utakmica domaćina i poslednjih do 5 gostujućih utakmica gosta. Ako baza nema svih 5, program jasno prikazuje koliko ih je pronađeno.</p>
+<p class="small">Izvor podataka: Open Matchday / GitHub. Za informativnu, nekomercijalnu upotrebu.</p>
+</div></section>
+<section class="card"><div class="head"><span class="label free">● FREE TIP DANA</span><span class="pill">Dostupno svima</span></div><div class="fixture" id="freeFixture">Današnji tip još nije objavljen</div><div class="line"><span>Prognoza</span><strong id="freeMarket">—</strong></div><div class="line"><span>Kvota</span><strong id="freeOdds">—</strong></div><div class="line"><span>Početak utakmice</span><strong id="freeTime">—</strong></div></section>
+
+<section class="card"><div class="head"><span class="label">📊 REZULTATI I ARHIVA</span><span class="pill">Evidencija tipova</span></div><div id="archive" class="small">Još nema završenih tipova.</div></section>
+<section class="card hidden" id="accountCard"><div class="head"><span class="label">👤 NALOG</span><span class="pill" id="accountRole">Korisnik</span></div><div id="accountInfo" class="small"></div><button class="mutebtn" id="logoutBtn">ODJAVI SE</button></section>
+<section class="card hidden" id="authCard"><div class="head"><span class="label">PRIJAVA I REGISTRACIJA</span><span class="pill">MILICA GELUK</span></div><div class="two"><div><h3 style="font-size:15px;color:var(--gold)">Prijava</h3><label>Imejl adresa</label><input id="loginEmail" type="email" autocomplete="username"><label>Lozinka</label><input id="loginPassword" type="password" autocomplete="current-password"><button class="goldbtn" id="loginBtn">PRIJAVI SE</button></div><div><h3 style="font-size:15px;color:var(--lime)">Novi nalog</h3><label>Imejl adresa</label><input id="regEmail" type="email" autocomplete="email"><label>Lozinka (najmanje 10 karaktera)</label><input id="regPassword" type="password" autocomplete="new-password"><button class="darkbtn" id="registerBtn">NAPRAVI NALOG</button></div></div><div id="authMessage" class="notice hidden" aria-live="polite"></div><button class="mutebtn" id="closeAuth">ZATVORI</button></section>
+<section class="card hidden" id="adminCard"><div class="head"><span class="label vip">⚙ ADMINISTRACIJA</span><span class="pill">Samo administratorka</span></div><p class="small">VIP tipove unosiš isključivo ručno. Program ne bira niti automatski generiše VIP prognoze.</p>
+<h3 style="font-size:14px;color:var(--lime)">Objavi besplatni tip</h3><div class="grid"><div><label>Domaćin</label><input id="freeHome" placeholder="Domaći tim"></div><div><label>Gost</label><input id="freeAway" placeholder="Gostujući tim"></div></div><div class="grid"><div><label>Tvoja prognoza</label><input id="freePick" placeholder="Npr. 1X"></div><div><label>Kvota</label><input id="freeOdd" placeholder="1.45"></div></div><label>Vreme početka</label><input id="freeKick" type="time"><button class="darkbtn" id="publishFree">OBJAVI FREE TIP</button>
+<h3 style="font-size:14px;color:var(--gold);margin-top:22px">Ručno objavi VIP tip</h3><div class="grid"><div><label>Domaćin</label><input id="vipHome" placeholder="Domaći tim"></div><div><label>Gost</label><input id="vipAway" placeholder="Gostujući tim"></div></div><div class="grid"><div><label>Tvoj tip</label><input id="vipPick" placeholder="GG, Over 2,5, 1X..."></div><div><label>Kvota (opciono)</label><input id="vipOdd" placeholder="1.85"></div></div><label>Vreme početka</label><input id="vipKick" type="time"><label>Napomena (opciono)</label><textarea id="vipNote" rows="2"></textarea><button class="goldbtn" id="publishVip">OBJAVI VIP TIP</button>
+<h3 style="font-size:14px;margin-top:22px">Korisnici i VIP članstvo</h3><p class="small">Kada proveriš IPS uplatu od 299 RSD, pritisni „Odobri 7 dana“ pored odgovarajućeg naloga.</p><div id="membersList" class="small">Nema registrovanih korisnika.</div><div id="adminMessage" class="notice hidden"></div></section>
+<p class="small">Sadržaj je informativna sportska prognoza, a ne garancija dobitka. Klađenje nosi rizik gubitka novca. Samo za punoletne. Igraj odgovorno.</p>
+</main><footer>© MILICA GELUK · FOOTBALL TIPS</footer>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);let currentUser=null;let adminData=null;const TOKEN='mg_session_v1';const token=()=>localStorage.getItem(TOKEN)||'';
+$('today').textContent=new Date().toLocaleDateString('sr-RS',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function msg(id,text){$(id).textContent=text;$(id).classList.remove('hidden')}
+async function api(action,data={},method='POST'){const cfg=window.MG_CONFIG||{};const base=String(cfg.SUPABASE_URL||'').replace(/\/$/,'');const anon=String(cfg.SUPABASE_ANON_KEY||'');if(!base||!anon)throw new Error('Servis još nije povezan. Podesi SUPABASE_URL i SUPABASE_ANON_KEY u config.js.');const opts={method,headers:{'content-type':'application/json',apikey:anon,authorization:'Bearer '+(token()||anon)}};if(method==='POST')opts.body=JSON.stringify({action,...data});const r=await fetch(base+'/functions/v1/api'+(method==='GET'?'?action='+encodeURIComponent(action):''),opts);let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||j.message||'Greška u komunikaciji sa serverom.');return j}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showUser(u){currentUser=u;$('accountCard').classList.remove('hidden');$('accountInfo').textContent=u.email+(u.vipUntil?' · VIP do '+new Date(u.vipUntil).toLocaleDateString('sr-RS'):' · VIP pristup nije aktivan');$('accountRole').textContent=u.role==='admin'?'ADMINISTRATORKA':(u.vipUntil&&Date.parse(u.vipUntil)>Date.now()?'VIP ČLAN':'KORISNIK');$('adminCard').classList.toggle('hidden',u.role!=='admin');}
+function renderTip(t,kind='vip'){return `<div class="tip"><b>${escapeHTML(t.home)} – ${escapeHTML(t.away)}</b><div class="line"><span>TIP</span><strong>${escapeHTML(t.pick)}</strong></div>${t.odds?`<div class="line"><span>Kvota</span><strong>${escapeHTML(t.odds)}</strong></div>`:''}<div class="line"><span>Početak</span><strong>${escapeHTML(t.time||'—')}</strong></div>${t.note?`<p class="small">${escapeHTML(t.note)}</p>`:''}${currentUser?.role==='admin'?`<div class="two"><select id="res-${escapeHTML(t.id)}"><option value="pending"${(t.result||'pending')==='pending'?' selected':''}>Na čekanju</option><option value="win"${t.result==='win'?' selected':''}>Dobitan</option><option value="loss"${t.result==='loss'?' selected':''}>Gubitan</option><option value="void"${t.result==='void'?' selected':''}>Poništen</option></select><button class="mutebtn" onclick="saveResult('${escapeHTML(t.id)}','${kind}')">SAČUVAJ REZULTAT</button></div>${kind==='vip'?`<button class="mutebtn" onclick="deleteVip('${escapeHTML(t.id)}')">OBRIŠI TIP</button>`:''}`:''}</div>`}
+async function refresh(){try{const d=await api('public',{},'GET');if(d.freeTip){$('freeFixture').textContent=d.freeTip.home+' – '+d.freeTip.away;$('freeMarket').textContent=d.freeTip.pick;$('freeOdds').textContent=d.freeTip.odds||'—';$('freeTime').textContent=d.freeTip.time||'—'}else{$('freeFixture').textContent='Današnji tip još nije objavljen'}if(d.user){showUser(d.user)}if(d.isVIP){$('vipLocked').classList.add('hidden');$('vipContent').classList.remove('hidden');const v=await api('vip',{},'GET');$('vipTips').innerHTML=v.tips.length?v.tips.map(t=>renderTip(t,'vip')).join(''):'Još nema objavljenih VIP tipova.'}else{$('vipLocked').classList.remove('hidden');$('vipContent').classList.add('hidden')}$('vipFixture').textContent=d.vipAvailable?'Novi VIP tipovi su objavljeni':'VIP tipovi za članove';$('archive').innerHTML=d.archive.length?d.archive.map(t=>`<div class="archiveItem"><b>${escapeHTML(t.date||'')}</b> · ${escapeHTML(t.home)} – ${escapeHTML(t.away)} · ${escapeHTML(t.pick)}<br><span class="status ${t.result==='win'?'win':t.result==='loss'?'loss':'pending'}">${t.result==='win'?'DOBITAN':t.result==='loss'?'GUBITAN':t.result==='void'?'PONIŠTEN':'NA ČEKANJU'}</span></div>`).join(''):'Još nema završenih tipova.';if(d.user?.role==='admin')await loadAdmin()}catch(e){$('freeFixture').textContent='Servis još nije povezan';console.warn(e)}}
+async function loadAdmin(){try{adminData=await api('admin',{},'GET');$('membersList').innerHTML=adminData.users.length?adminData.users.map(u=>`<div class="tip"><b>${escapeHTML(u.email)}</b><br><span class="small">${u.vipUntil&&Date.parse(u.vipUntil)>Date.now()?'VIP do '+new Date(u.vipUntil).toLocaleDateString('sr-RS'):'Nema aktivan VIP pristup'}</span><button class="darkbtn" onclick="approve('${u.id}')">ODOBRI 7 DANA · 299 RSD</button></div>`).join(''):'Nema registrovanih korisnika.'}catch(e){msg('adminMessage',e.message)}}
+$('showLogin').onclick=()=>{$('authCard').classList.remove('hidden');$('authCard').scrollIntoView({behavior:'smooth'})};$('closeAuth').onclick=()=>$('authCard').classList.add('hidden');
+$('loginBtn').onclick=async()=>{try{const d=await api('login',{email:$('loginEmail').value,password:$('loginPassword').value});localStorage.setItem(TOKEN,d.token);$('authCard').classList.add('hidden');showUser(d.user);await refresh()}catch(e){msg('authMessage',e.message)}};
+$('registerBtn').onclick=async()=>{try{const d=await api('register',{email:$('regEmail').value,password:$('regPassword').value});msg('authMessage',d.message)}catch(e){msg('authMessage',e.message)}};
+$('logoutBtn').onclick=()=>{localStorage.removeItem(TOKEN);currentUser=null;$('accountCard').classList.add('hidden');$('adminCard').classList.add('hidden');refresh()};
+$('publishFree').onclick=async()=>{try{const d=await api('publishFree',{tip:{home:$('freeHome').value.trim(),away:$('freeAway').value.trim(),pick:$('freePick').value.trim(),odds:$('freeOdd').value.trim(),time:$('freeKick').value}});msg('adminMessage',d.message);await refresh()}catch(e){msg('adminMessage',e.message)}};
+$('publishVip').onclick=async()=>{try{const d=await api('publishVip',{tip:{home:$('vipHome').value.trim(),away:$('vipAway').value.trim(),pick:$('vipPick').value.trim(),odds:$('vipOdd').value.trim(),time:$('vipKick').value,note:$('vipNote').value.trim()}});['vipHome','vipAway','vipPick','vipOdd','vipKick','vipNote'].forEach(id=>$(id).value='');msg('adminMessage',d.message);await refresh()}catch(e){msg('adminMessage',e.message)}};
+window.approve=async id=>{try{const d=await api('approve',{userId:id});msg('adminMessage',d.message);await refresh()}catch(e){msg('adminMessage',e.message)}};
+window.deleteVip=async id=>{if(!confirm('Obrisati ovaj VIP tip?'))return;try{const d=await api('deleteVip',{id});msg('adminMessage',d.message);await refresh()}catch(e){msg('adminMessage',e.message)}};
+window.saveResult=async(id,kind)=>{try{const d=await api('setResult',{tip:{id,kind,result:$('res-'+id).value}});msg('adminMessage',d.message);await refresh()}catch(e){msg('adminMessage',e.message)}};
+refresh();
+</script><script>
+
+const BASE='https://raw.githubusercontent.com/oladeeayo/open-matchday/master/';
+const analysisEl=id=>document.getElementById(id);
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function csv(text){
+ const rows=[];let row=[],v='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(c==='"'){if(q&&text[i+1]==='"'){v+='"';i++;}else q=!q;}
+  else if(c===','&&!q){row.push(v);v='';}
+  else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(x=>x!==''))rows.push(row);row=[];v='';}
+  else v+=c;
+ }
+ if(v!==''||row.length){row.push(v);rows.push(row);}
+ if(!rows.length)return [];
+ const headers=rows.shift().map(x=>x.trim());
+ return rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||'').trim()])));
+}
+async function get(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status+' – '+url);return r.text();}
+function samePair(a,b,c,d){return (norm(a)===norm(c)&&norm(b)===norm(d))||(norm(a)===norm(d)&&norm(b)===norm(c));}
+const belgradeNow=new Date();
+const belgradeParts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Belgrade',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(belgradeNow);
+analysisEl('day').value=`${belgradeParts.find(x=>x.type==='year').value}-${belgradeParts.find(x=>x.type==='month').value}-${belgradeParts.find(x=>x.type==='day').value}`;
+analysisEl('go').addEventListener('click',run);
+async function run(){
+ const btn=analysisEl('go'),out=analysisEl('results'),status=analysisEl('status'),date=analysisEl('day').value;
+ if(!date){status.textContent='Izaberi datum.';return;}
+ if(btn)btn.disabled=true;out.textContent='Automatski učitavam i obrađujem utakmice…';status.textContent='1/3 Učitavam spisak takmičenja…';
+ try{
+  const summary=JSON.parse(await get(BASE+'build_summary.json'));
+  const leagues=summary.leagues||[];
+  status.textContent=`1/3 Pronađeno ${leagues.length} takmičenja. Učitavam rasporede…`;
+  const fixtureSettled=await Promise.allSettled(leagues.map(async l=>{
+    const folder=l.folder;
+    const rows=csv(await get(BASE+folder+'/fixtures_2627.csv'));
+    return rows.filter(x=>(x.date||'').slice(0,10)===date).map(x=>({...x,league:l.league,folder}));
+  }));
+  const fixtures=fixtureSettled.flatMap(x=>x.status==='fulfilled'?x.value:[]);
+  const failedFixtures=fixtureSettled.filter(x=>x.status==='rejected').length;
+  if(!fixtures.length){
+    out.textContent='Nema utakmica za izabrani datum u rasporedu ove baze.';
+    status.textContent=`Završeno. Učitano ${leagues.length-failedFixtures}/${leagues.length} takmičenja; ${failedFixtures} rasporeda nije dostupno.`;
+    return;
+  }
+  status.textContent=`2/3 Pronađeno ${fixtures.length} utakmica. Proveravam prethodne međusobne rezultate…`;
+  const names=new Set();fixtures.forEach(f=>{names.add(norm(f.home));names.add(norm(f.away));});
+  // Tekuća sezona iz Open Matchday baze + arhiva OpenFootball za glavne evropske lige.
+  const currentSettled=await Promise.allSettled(leagues.map(async l=>{
+    const rows=csv(await get(BASE+l.folder+'/results_2627.csv'));
+    return rows.map(x=>({...x,
+      ht_home:x.ht_home??x.half_time_home??x.htHome??'',
+      ht_away:x.ht_away??x.half_time_away??x.htAway??'',
+      league:l.league,source:'Open Matchday'}))
+      .filter(x=>x.ft_home!==''&&x.ft_away!==''&&names.has(norm(x.home))&&names.has(norm(x.away)));
+  }));
+  const currentHistory=currentSettled.flatMap(x=>x.status==='fulfilled'?x.value:[]);
+  const failedResults=currentSettled.filter(x=>x.status==='rejected').length;
+
+  const archiveLeagues=[
+    {code:'en.1',name:'Engleska – Premier League'},
+    {code:'de.1',name:'Nemačka – Bundesliga'},
+    {code:'es.1',name:'Španija – La Liga'},
+    {code:'it.1',name:'Italija – Serie A'},
+    {code:'fr.1',name:'Francuska – Ligue 1'}
+  ];
+  const seasons=[];
+  for(let y=2010;y<=2025;y++) seasons.push(`${y}-${String(y+1).slice(-2)}`);
+  seasons.push('2026-27');
+  status.textContent='2/3 Učitavam istorijsku arhivu (glavne evropske lige, od 2010. godine)…';
+  const archiveTasks=[];
+  for(const league of archiveLeagues) for(const season of seasons){
+    archiveTasks.push((async()=>{
+      const data=JSON.parse(await get(`https://raw.githubusercontent.com/openfootball/football.json/master/${season}/${league.code}.json`));
+      const matches=(data.matches||[]).filter(m=>m.score&&m.score.ft&&m.score.ft.length===2);
+      return matches.map(m=>({
+        date:m.date,home:m.team1,away:m.team2,
+        ft_home:m.score.ft[0],ft_away:m.score.ft[1],
+        ht_home:(m.score.ht&&m.score.ht.length===2)?m.score.ht[0]:'',
+        ht_away:(m.score.ht&&m.score.ht.length===2)?m.score.ht[1]:'',
+        league:league.name,source:'OpenFootball'
+      })).filter(x=>names.has(norm(x.home))&&names.has(norm(x.away)));
+    })());
+  }
+  const archiveSettled=await Promise.allSettled(archiveTasks);
+  const archiveHistory=archiveSettled.flatMap(x=>x.status==='fulfilled'?x.value:[]);
+  const failedArchive=archiveSettled.filter(x=>x.status==='rejected').length;
+  const history=[...currentHistory,...archiveHistory];
+  // H2H se prikazuje odmah po otvaranju, bez klika na pojedinačnu utakmicu.
+  const h2hOut=analysisEl('h2hresults');
+  h2hOut.innerHTML='';
+  let h2hPairsShown=0;
+  fixtures.forEach(f=>{
+    const meetings=history.filter(x=>samePair(f.home,f.away,x.home,x.away))
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const box=document.createElement('div');
+    box.className='match';
+    const title=document.createElement('h3');
+    title.textContent=`${f.home} – ${f.away}`;
+    const matchDate=document.createElement('div');
+    matchDate.className='small';
+    matchDate.textContent=`Susret: ${f.date||date}${f.time?' · '+f.time:''} · ${f.league||'Takmičenje'}`;
+    box.append(title,matchDate);
+    if(!meetings.length){
+      const none=document.createElement('p');
+      none.className='small';
+      none.textContent='Nema pronađenih međusobnih rezultata u dostupnim bazama.';
+      box.appendChild(none);
+    } else {
+      const count=document.createElement('div');
+      count.className='badge';
+      count.textContent=`${meetings.length} pronađenih H2H susreta`;
+      box.appendChild(count);
+      meetings.forEach(x=>{
+        const row=document.createElement('div');
+        row.className='result';
+        const tags=[];
+        if(x.ht_home!==''&&x.ht_away!=='')tags.push(`poluvreme ${x.ht_home}:${x.ht_away}`);
+        if(Number(x.ft_home)+Number(x.ft_away)>=3)tags.push('3+');
+        if(Number(x.ft_home)>0&&Number(x.ft_away)>0)tags.push('GG');
+        row.textContent=`${x.date||'Datum nije naveden'}: ${x.home} ${x.ft_home}:${x.ft_away} ${x.away}${tags.length?' · '+tags.join(' · '):''}`;
+        box.appendChild(row);
+      });
+    }
+    h2hOut.appendChild(box);
+    h2hPairsShown++;
+  });
+  if(!fixtures.length) h2hOut.textContent='Za izabrani datum nema utakmica za prikaz H2H susreta.';
+
+  const fixtureBox=analysisEl('allfixtures');
+  fixtureBox.innerHTML='';
+  fixtures.forEach(f=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.style.cssText='display:block;width:100%;text-align:left;margin:7px 0;background:#f4f7fc;color:#172033;border:1px solid #dce3ed;padding:12px;border-radius:9px;font-weight:600';
+    b.dataset.fixtureIndex=String(fixtures.indexOf(f));
+    b.textContent=`${f.home} – ${f.away} · ${f.league||'Takmičenje'}`;
+    b.addEventListener('click',()=>{
+      const detail=analysisEl('h2hdetail');
+      detail.style.display='block';
+      detail.innerHTML='';
+      const heading=document.createElement('h3');
+      heading.textContent=`Statistika: ${f.home} – ${f.away}`;
+      detail.appendChild(heading);
+
+      // Statistika nije H2H: domaćin se računa iz poslednjih 5 utakmica kod kuće,
+      // a gost iz poslednjih 5 utakmica u gostima.
+      const beforeDate = history.filter(x => !f.date || !x.date || String(x.date).slice(0,10) < String(f.date).slice(0,10));
+      const homeGames = beforeDate
+        .filter(x => norm(x.home)===norm(f.home) && x.ft_home!=='' && x.ft_away!=='')
+        .sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+      const awayGames = beforeDate
+        .filter(x => norm(x.away)===norm(f.away) && x.ft_home!=='' && x.ft_away!=='')
+        .sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+
+      const statsBox=document.createElement('div');
+      statsBox.style.cssText='background:#f0f7ff;border:1px solid #c8def5;border-radius:10px;padding:12px;margin:12px 0';
+      const statTitle=document.createElement('h4');
+      statTitle.textContent='OVER / UNDER – formula iz poslednjih 5 utakmica';
+      statsBox.appendChild(statTitle);
+
+      function average(arr, key) {
+        return arr.length ? arr.reduce((sum,x)=>sum+Number(x[key]),0)/arr.length : null;
+      }
+      function statLine(label, value, count) {
+        const p=document.createElement('p');
+        p.style.margin='7px 0';
+        p.textContent = `${label}: ${value===null?'nema dovoljno podataka':value.toFixed(2).replace('.',',')} gola po utakmici (${count} utakmica)`;
+        statsBox.appendChild(p);
+      }
+      const homeScored=average(homeGames,'ft_home');
+      const homeConceded=average(homeGames,'ft_away');
+      const awayScored=average(awayGames,'ft_away');
+      const awayConceded=average(awayGames,'ft_home');
+
+      const expl=document.createElement('p');
+      expl.textContent=`Domaćin – poslednjih ${homeGames.length} utakmica kod kuće:`;
+      statsBox.appendChild(expl);
+      statLine('Postignuti golovi',homeScored,homeGames.length);
+      statLine('Primljeni golovi',homeConceded,homeGames.length);
+
+      // Koliko često domaćin vodi na poluvremenu u svojim domaćim utakmicama.
+      const homeHtGames = homeGames.filter(x => x.ht_home!=='' && x.ht_away!=='');
+      const homeHtWins = homeHtGames.filter(x => Number(x.ht_home)>Number(x.ht_away)).length;
+      const htRate = homeHtGames.length ? (homeHtWins/homeHtGames.length)*100 : null;
+      const htBox=document.createElement('div');
+      htBox.style.cssText='margin:12px 0;padding:12px;background:#fff8e8;border:1px solid #f0d79a;border-radius:9px';
+      const htTitle=document.createElement('strong');
+      htTitle.textContent='PRVO POLUVREME – domaćin kod kuće';
+      htBox.appendChild(htTitle);
+      const htInfo=document.createElement('p');
+      htInfo.style.margin='8px 0';
+      htInfo.style.fontWeight='bold';
+      htInfo.textContent = htRate===null
+        ? 'Nema dostupnih rezultata na poluvremenu za domaće utakmice ovog tima.'
+        : `Domaćin je vodio na poluvremenu u ${homeHtWins} od ${homeHtGames.length} utakmica (${htRate.toFixed(0)}%).`;
+      htBox.appendChild(htInfo);
+      const htHint=document.createElement('p');
+      htHint.className='small';
+      htHint.textContent='Ovo pokazuje koliko često je domaćin bio u vođstvu na poluvremenu u poslednjih do 5 domaćih utakmica. Računa se samo utakmica za koje postoji rezultat poluvremena.';
+      htBox.appendChild(htHint);
+      if(homeHtGames.length){
+        const htList=document.createElement('div');
+        homeHtGames.forEach(x=>{
+          const line=document.createElement('div');
+          line.className='small';
+          const state=Number(x.ht_home)>Number(x.ht_away)?'vodio na poluvremenu':
+            Number(x.ht_home)===Number(x.ht_away)?'nerešeno na poluvremenu':'gubio na poluvremenu';
+          line.textContent=`${x.date||'Datum nije naveden'} – ${x.ht_home}:${x.ht_away} (${state})`;
+          htList.appendChild(line);
+        });
+        htBox.appendChild(htList);
+      }
+      statsBox.appendChild(htBox);
+
+      const expl2=document.createElement('p');
+      expl2.textContent=`Gost – poslednjih ${awayGames.length} utakmica u gostima:`;
+      statsBox.appendChild(expl2);
+      statLine('Postignuti golovi',awayScored,awayGames.length);
+      statLine('Primljeni golovi',awayConceded,awayGames.length);
+
+      // Koliko često gost vodi, igra nerešeno ili gubi na poluvremenu u gostima.
+      const awayHtGames = awayGames.filter(x => x.ht_home!=='' && x.ht_away!=='');
+      const awayHtWins = awayHtGames.filter(x => Number(x.ht_away)>Number(x.ht_home)).length;
+      const awayHtDraws = awayHtGames.filter(x => Number(x.ht_away)===Number(x.ht_home)).length;
+      const awayHtLosses = awayHtGames.filter(x => Number(x.ht_away)<Number(x.ht_home)).length;
+      const awayHtBox=document.createElement('div');
+      awayHtBox.style.cssText='margin:12px 0;padding:12px;background:#fff8e8;border:1px solid #f0d79a;border-radius:9px;color:#17365d';
+      const awayHtTitle=document.createElement('strong');
+      awayHtTitle.textContent='PRVO POLUVREME – gost u gostima';
+      awayHtBox.appendChild(awayHtTitle);
+      const awayHtInfo=document.createElement('p');
+      awayHtInfo.style.margin='8px 0';
+      awayHtInfo.style.fontWeight='bold';
+      awayHtInfo.textContent = awayHtGames.length
+        ? `Gost je vodio u ${awayHtWins}, igrao nerešeno u ${awayHtDraws}, a gubio u ${awayHtLosses} od ${awayHtGames.length} utakmica na poluvremenu.`
+        : 'Nema dostupnih rezultata na poluvremenu za gostujuće utakmice ovog tima.';
+      awayHtBox.appendChild(awayHtInfo);
+      const awayHtHint=document.createElement('p');
+      awayHtHint.className='small';
+      awayHtHint.textContent='Prikazuje kako se gost ponašao na poluvremenu u poslednjih do 5 utakmica na gostujućem terenu. Računa se samo utakmica za koje postoji rezultat poluvremena.';
+      awayHtBox.appendChild(awayHtHint);
+      if(awayHtGames.length){
+        const awayHtList=document.createElement('div');
+        awayHtGames.forEach(x=>{
+          const line=document.createElement('div');
+          line.className='small';
+          const state=Number(x.ht_away)>Number(x.ht_home)?'gost vodio na poluvremenu':
+            Number(x.ht_away)===Number(x.ht_home)?'nerešeno na poluvremenu':'gost gubio na poluvremenu';
+          line.textContent=`${x.date||'Datum nije naveden'} – ${x.ht_home}:${x.ht_away} (${state})`;
+          awayHtList.appendChild(line);
+        });
+        awayHtBox.appendChild(awayHtList);
+      }
+      statsBox.appendChild(awayHtBox);
+
+      if(homeGames.length && awayGames.length) {
+        const lower=homeConceded+awayScored;
+        const upper=homeScored+awayConceded;
+        const result=(lower+upper)/2;
+        const calc=document.createElement('div');
+        calc.style.cssText='margin-top:12px;padding:12px;background:white;border-radius:8px;line-height:1.6';
+        const p1=document.createElement('p');
+        p1.textContent=`Manje vrednosti: ${homeConceded.toFixed(2).replace('.',',')} + ${awayScored.toFixed(2).replace('.',',')} = ${lower.toFixed(2).replace('.',',')}`;
+        const p2=document.createElement('p');
+        p2.textContent=`Veće vrednosti: ${homeScored.toFixed(2).replace('.',',')} + ${awayConceded.toFixed(2).replace('.',',')} = ${upper.toFixed(2).replace('.',',')}`;
+        const p3=document.createElement('p');
+        p3.style.fontWeight='bold';
+        p3.textContent=`Srednja vrednost: (${lower.toFixed(2).replace('.',',')} + ${upper.toFixed(2).replace('.',',')}) / 2 = ${result.toFixed(2).replace('.',',')}`;
+        const verdict=document.createElement('p');
+        verdict.style.fontWeight='bold';
+        verdict.textContent = result>2.7 ? 'Rezultat iznad 2,7 – po ovoj formuli OVER 2,5.' :
+          result<2.3 ? 'Rezultat ispod 2,3 – po ovoj formuli UNDER 2,5.' :
+          'Rezultat između 2,3 i 2,7 – rizična zona, najbolje preskočiti.';
+        calc.append(p1,p2,p3,verdict);
+        statsBox.appendChild(calc);
+      } else {
+        const warning=document.createElement('p');
+        warning.textContent='Nema dovoljno dostupnih rezultata za obračun formule. Potrebno je do 5 domaćih utakmica domaćina i do 5 gostujućih utakmica gosta; prosek se računa samo iz pronađenih utakmica.';
+        statsBox.appendChild(warning);
+      }
+      detail.appendChild(statsBox);
+
+      const meetings=history.filter(x=>samePair(f.home,f.away,x.home,x.away))
+        .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+      if(!meetings.length){
+        const msg=document.createElement('p');
+        msg.textContent='U dostupnim bazama nisu pronađeni međusobni rezultati za ovaj par. To ne znači da se klubovi ranije nisu sastajali.';
+        detail.appendChild(msg);
+      } else {
+        const count=document.createElement('p');
+        count.className='small';
+        count.textContent=`Dodatno: pronađeno ${meetings.length} međusobnih utakmica u dostupnim bazama (ovo nije deo Over/Under formule).`;
+        detail.appendChild(count);
+        meetings.forEach(x=>{
+          const row=document.createElement('div');row.className='result';
+          const score=document.createElement('strong');
+          score.textContent=`${x.date||'Datum nije naveden'}: ${x.home} ${x.ft_home}:${x.ft_away} ${x.away}`;
+          row.appendChild(score);
+          const tags=[];
+          if(x.ht_home!==''&&x.ht_away!=='')tags.push(`poluvreme ${x.ht_home}:${x.ht_away}`);
+          if(Number(x.ft_home)+Number(x.ft_away)>=3)tags.push('3+');
+          if(Number(x.ft_home)>0&&Number(x.ft_away)>0)tags.push('GG');
+          if(x.ht_home!==''&&x.ht_away!==''&&Number(x.ht_home)>0&&Number(x.ht_away)>0)tags.push('H1 GG');
+          if(tags.length){const meta=document.createElement('span');meta.className='small';meta.textContent=' · '+tags.join(' · ');row.appendChild(meta);}
+          detail.appendChild(row);
+        });
+      }
+      detail.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    fixtureBox.appendChild(b);
+  });
+  const hits=[];
+  const ggHits=[];
+  const htGgHits=[];
+  for(const f of fixtures){
+    const h=history.filter(x=>samePair(f.home,f.away,x.home,x.away));
+    const qualifying=h.filter(x=>Number(x.ft_home)+Number(x.ft_away)>=3)
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const gg=h.filter(x=>Number(x.ft_home)>0&&Number(x.ft_away)>0)
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const htgg=h.filter(x=>x.ht_home!==''&&x.ht_away!==''&&Number(x.ht_home)>0&&Number(x.ht_away)>0)
+      .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    if(qualifying.length)hits.push({fixture:f,qualifying});
+    if(gg.length)ggHits.push({fixture:f,gg});
+    if(htgg.length)htGgHits.push({fixture:f,htgg});
+  }
+  out.innerHTML='';
+  const ggOut=analysisEl('ggresults');ggOut.innerHTML='';
+  if(!hits.length)out.textContent='Nije pronađen nijedan par sa H2H utakmicom od 3+ gola u dostupnoj bazi.';
+  else hits.forEach(({fixture,qualifying})=>{
+    const div=document.createElement('div');div.className='match';div.style.cursor='pointer';div.style.touchAction='manipulation';div.setAttribute('role','button');div.setAttribute('tabindex','0');div.setAttribute('aria-label',`Otvori statistiku za ${fixture.home} – ${fixture.away}`);
+    const openFixture=()=>{const target=fixtureBox.querySelector(`[data-fixture-index="${fixtures.indexOf(fixture)}"]`);if(target)target.click();};div.addEventListener('click',openFixture);div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFixture();}});
+    const title=document.createElement('h3');title.textContent=fixture.home+' – '+fixture.away;
+    const league=document.createElement('div');league.className='small';league.textContent=(fixture.league||'Takmičenje')+' • '+(fixture.date||date)+(fixture.time?' • '+fixture.time:'');
+    div.append(title,league);
+    qualifying.forEach(x=>{
+      const r=document.createElement('div');r.className='result';
+      r.textContent=`${x.date||'Datum nije naveden'}: ${x.home} ${x.ft_home}:${x.ft_away} ${x.away}  (${Number(x.ft_home)+Number(x.ft_away)} gola)`;
+      div.appendChild(r);
+    });
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=`${qualifying.length} pronađenih H2H utakmica 3+`;
+    div.appendChild(badge);const cue=document.createElement('div');cue.className='small';cue.textContent='Dodirni za kompletnu statistiku i H2H';div.append(cue);out.appendChild(div);
+  });
+  if(!ggHits.length)ggOut.textContent='Nije pronađen nijedan par sa H2H utakmicom u kojoj su oba tima dala gol.';
+  else ggHits.forEach(({fixture,gg})=>{
+    const div=document.createElement('div');div.className='match';div.style.cursor='pointer';div.style.touchAction='manipulation';div.setAttribute('role','button');div.setAttribute('tabindex','0');div.setAttribute('aria-label',`Otvori statistiku za ${fixture.home} – ${fixture.away}`);
+    const openFixture=()=>{const target=fixtureBox.querySelector(`[data-fixture-index="${fixtures.indexOf(fixture)}"]`);if(target)target.click();};div.addEventListener('click',openFixture);div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFixture();}});
+    const title=document.createElement('h3');title.textContent=fixture.home+' – '+fixture.away;
+    const league=document.createElement('div');league.className='small';league.textContent=(fixture.league||'Takmičenje')+' • '+(fixture.date||date)+(fixture.time?' • '+fixture.time:'');
+    div.append(title,league);
+    gg.forEach(x=>{
+      const r=document.createElement('div');r.className='result';
+      r.textContent=`${x.date||'Datum nije naveden'}: ${x.home} ${x.ft_home}:${x.ft_away} ${x.away} (GG)`;
+      div.appendChild(r);
+    });
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=`${gg.length} pronađenih GG utakmica`;
+    div.appendChild(badge);const cue=document.createElement('div');cue.className='small';cue.textContent='Dodirni za kompletnu statistiku i H2H';div.append(cue);ggOut.appendChild(div);
+  });
+  const htOut=analysisEl('htggresults');htOut.innerHTML='';
+  if(!htGgHits.length)htOut.textContent='Nema pronađenih H2H utakmica sa GG u prvom poluvremenu u dostupnim podacima. Napomena: mnogi izvori ne čuvaju rezultat na poluvremenu.';
+  else htGgHits.forEach(({fixture,htgg})=>{
+    const div=document.createElement('div');div.className='match';div.style.cursor='pointer';div.style.touchAction='manipulation';div.setAttribute('role','button');div.setAttribute('tabindex','0');div.setAttribute('aria-label',`Otvori statistiku za ${fixture.home} – ${fixture.away}`);
+    const openFixture=()=>{const target=fixtureBox.querySelector(`[data-fixture-index="${fixtures.indexOf(fixture)}"]`);if(target)target.click();};div.addEventListener('click',openFixture);div.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openFixture();}});
+    const title=document.createElement('h3');title.textContent=fixture.home+' – '+fixture.away;
+    const league=document.createElement('div');league.className='small';league.textContent=(fixture.league||'Takmičenje')+' • '+(fixture.date||date)+(fixture.time?' • '+fixture.time:'');
+    div.append(title,league);
+    htgg.forEach(x=>{
+      const r=document.createElement('div');r.className='result';
+      r.textContent=`${x.date||'Datum nije naveden'}: poluvreme ${x.home} ${x.ht_home}:${x.ht_away} ${x.away} (GG na poluvremenu) • kraj ${x.ft_home}:${x.ft_away}`;
+      div.appendChild(r);
+    });
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=`${htgg.length} pronađenih H1 GG utakmica`;
+    div.appendChild(badge);const cue=document.createElement('div');cue.className='small';cue.textContent='Dodirni za kompletnu statistiku i H2H';div.append(cue);htOut.appendChild(div);
+  });
+  status.textContent=`3/3 Završeno. Raspored: ${fixtures.length} utakmica. Prikazano: ${hits.length} parova 3+, ${ggHits.length} GG parova i ${htGgHits.length} H1 GG parova. H2H pregled prikazan za ${h2hPairsShown} parova.\nIstorijski rezultati: ${archiveHistory.length} pronađenih zapisa iz arhive + ${currentHistory.length} iz tekuće baze.\nArhiva pokriva Englesku, Nemačku, Španiju, Italiju i Francusku od 2010/11. do 2026/27; ostale lige imaju samo dostupne rezultate iz tekuće baze.${failedFixtures||failedResults||failedArchive?`\nUpozorenje: ${failedFixtures} rasporeda, ${failedResults} tekućih rezultata i ${failedArchive} arhivskih fajlova nisu bili dostupni.`:''}\nSvi prikazani H2H rezultati imaju najmanje 3 gola. Podaci nisu potpuna svetska istorija. GG znači da su oba tima postigla najmanje po jedan gol. GG prvo poluvreme (H1 GG) prikazuje samo utakmice za koje je izvor sačuvao rezultat na poluvremenu; takvih podataka može biti manje.`;
+ }catch(e){status.textContent='Greška pri učitavanju podataka: '+e.message+'\nProveri internet vezu i pokušaj ponovo.';out.textContent='Pretraga nije završena.';}
+ finally{if(btn)btn.disabled=false;}
+}
+
+// Analiza se pokreće isključivo klikom na dugme ANALIZA.
+
+</script>
+</body></html>
